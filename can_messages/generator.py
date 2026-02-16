@@ -20,12 +20,14 @@ from messages import gpio
 from messages import geiger
 from messages import modu_card
 from messages import suspension
+from messages import chassis  # added 
 
 if __name__ == '__main__':
   # Init CAN database builder
   cdb = can_db_builder()
 
   # add CAN messages to the database
+  #TO DO AFTER MAKING FRAMES FOR NEW MODULES 
   cdb.add_module(actuators)
   cdb.add_module(battery)
   cdb.add_module(buzzer)
@@ -42,6 +44,7 @@ if __name__ == '__main__':
   cdb.add_module(geiger)
   cdb.add_module(suspension)
   cdb.add_module(modu_card)
+  cdb.add_module(chassis)  # added
 
   # Build the database and generate the files
   cdb.db_build()
